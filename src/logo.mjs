@@ -7,4 +7,4 @@ const d = 'M0 0H13V100H0Z M13 0H36C56 0 69 11 69 29S56 58 36 58H13V54.5H34C48 54
  'M920.5 0H933.5V62C933.5 85 944 97 961 97S994 84 994 62V0H997.5V62C997.5 87 983 101.5 959 101.5S920.5 87 920.5 62Z';
 export const logo = (cls = '') => `<svg class="${cls}" viewBox="0 -2 998 104" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="${d}"/></svg>`;
 // header version with the second line of the logo underneath
-export const logoFull = (cls = '') => `<svg class="${cls}" viewBox="0 -2 998 212" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="${d}"/><text x="0" y="204" font-family="Jost, sans-serif" font-size="74" font-weight="450" textLength="998" lengthAdjust="spacing">BEAUTY SALON</text></svg>`;
+export const logoFull = (cls = '') => `<svg class="${cls}" viewBox="0 -2 998 212" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="${d}"/><text x="0" y="204" font-family="Familjen Grotesk, sans-serif" font-size="74" font-weight="500" textLength="998" lengthAdjust="spacing">BEAUTY SALON</text></svg>`;

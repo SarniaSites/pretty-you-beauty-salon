@@ -11,8 +11,8 @@ export const S = {
   address: { streetAddress: '10 David Place', addressLocality: 'St Helier', addressRegion: 'Jersey', postalCode: 'JE2 4TD', addressCountry: 'JE' },
   hours: null,     // not in the Facebook pack. [{ days: ['Monday', ...], opens: '09:00', closes: '17:00' }]
   formEmail: process.env.FORM_EMAIL || '',   // never written here: run  FORM_EMAIL=<address> npm run build  to switch the form on
-  transition: 'wipe',
-  fonts: ['assets/fonts/belleza.woff2', 'assets/fonts/jost.woff2'],
+  transition: 'fade',
+  fonts: ['assets/fonts/familjen-grotesk.woff2'],
 };
 const V = Date.now().toString(36);
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
@@ -60,9 +60,9 @@ const jsonld = (p) => {
 const head = (c) => { const p = c.page, url = S.url + (p.slug ? p.slug + '/' : ''), og = S.url + (p.og || 'images/og-image.jpg'); return `<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <script>document.documentElement.classList.add('js')</script>${p.base ? `<base href="${new URL(S.url).pathname}">` : ''}
 <title>${esc(p.title)}</title><meta name="description" content="${esc(p.desc)}">${p.noindex ? '<meta name="robots" content="noindex">' : `<link rel="canonical" href="${url}">`}
-<meta property="og:type" content="website"><meta property="og:site_name" content="${esc(S.name)}"><meta property="og:locale" content="en_GB"><meta property="og:url" content="${url}"><meta property="og:title" content="${esc(p.title)}"><meta property="og:description" content="${esc(p.desc)}"><meta property="og:image" content="${og}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="A nail technician at work in front of the polish shelves at Pretty You Beauty Salon"><meta name="theme-color" content="#2b0d17"><meta name="twitter:card" content="summary_large_image">
+<meta property="og:type" content="website"><meta property="og:site_name" content="${esc(S.name)}"><meta property="og:locale" content="en_GB"><meta property="og:url" content="${url}"><meta property="og:title" content="${esc(p.title)}"><meta property="og:description" content="${esc(p.desc)}"><meta property="og:image" content="${og}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Orange and navy nail art done at Pretty You Beauty Salon"><meta name="theme-color" content="#660636"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="${c.r}images/favicon.ico" sizes="32x32"><link rel="icon" href="${c.r}images/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="${c.r}images/apple-touch-icon.png"><link rel="manifest" href="${c.r}images/site.webmanifest">
-${S.fonts.map((f) => `<link rel="preload" as="font" type="font/woff2" href="${c.r}${f}" crossorigin>`).join('')}${p.hero ? `<link rel="preload" as="image" href="${c.r}images/${p.hero}.webp" imagesrcset="${c.r}images/${p.hero}-sm.webp ${size(`images/${p.hero}-sm.webp`)[0]}w, ${c.r}images/${p.hero}.webp ${size(`images/${p.hero}.webp`)[0]}w" imagesizes="${p.heroSizes || '100vw'}" fetchpriority="high">` : ''}
+${S.fonts.map((f) => `<link rel="preload" as="font" type="font/woff2" href="${c.r}${f}" crossorigin>`).join('')}${p.heroPhone ? `<link rel="preload" as="image" media="(max-width: 767px), (max-aspect-ratio: 1/1)" href="${c.r}images/${p.heroPhone}.webp" fetchpriority="high">` : ''}${p.hero ? `<link rel="preload" as="image"${p.heroPhone ? ' media="(min-width: 768px) and (min-aspect-ratio: 1001/1000)"' : ''} href="${c.r}images/${p.hero}.webp" imagesrcset="${c.r}images/${p.hero}-sm.webp ${size(`images/${p.hero}-sm.webp`)[0]}w, ${c.r}images/${p.hero}.webp ${size(`images/${p.hero}.webp`)[0]}w" imagesizes="${p.heroSizes || '100vw'}" fetchpriority="high">` : ''}
 <link rel="stylesheet" href="${c.r}assets/css/styles.css?v=${V}">
 <script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"selector_matches":"[target],[download]"}}]},"eagerness":"moderate"}]}</script>
 ${p.noindex ? '' : `<script type="application/ld+json">${jsonld(p)}</script>`}`; };

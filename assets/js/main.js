@@ -56,47 +56,15 @@ $$('[data-form]').forEach((form) => {
 });
 $$('[data-year]').forEach((el) => (el.textContent = new Date().getFullYear()));
 
-/* ---- Pretty You ---- */
-const waLink = (text) => `https://wa.me/447700343710?text=${encodeURIComponent(text)}`;
-const askFor = (name) => waLink(`Hi, I’d like nails like the “${name}” set on your website. When could you fit me in?`);
-
-/* polish wall: tap a bottle, see the nails. Arrow keys move along the shelves */
-const rack = $('[data-wall-rack]');
-if (rack) {
-  const bottles = $$('.bottle', rack), show = $('[data-wall-show]'), pic = $('.wall-pic', show), scroller = rack.parentElement; let now = bottles.findIndex((b) => b.getAttribute('aria-pressed') === 'true');
-  const set = (i, focus) => {
-    if (i === now) return; const b = bottles[i], old = bottles[now]; now = i;
-    old.setAttribute('aria-pressed', 'false'); old.tabIndex = -1; b.setAttribute('aria-pressed', 'true'); b.tabIndex = 0; if (focus) b.focus({ preventScroll: true });
-    const img = new Image(); img.alt = b.dataset.alt; img.width = 1000; img.height = 1250; img.src = innerWidth < 1024 && devicePixelRatio < 2 ? b.dataset.sm : b.dataset.src;
-    img.decode().catch(() => {}).then(() => { if (now !== i) return; img.className = 'in'; pic.append(img); while (pic.children.length > 2) pic.firstElementChild.remove(); });
-    $('[data-wall-name]', show).textContent = b.dataset.name; $('[data-wall-ask]', show).href = askFor(b.dataset.name);
-  };
-  bottles.forEach((b, i) => { b.addEventListener('click', () => set(i)); b.addEventListener('pointerenter', () => { new Image().src = innerWidth < 1024 && devicePixelRatio < 2 ? b.dataset.sm : b.dataset.src; }, { once: true }); });
-  rack.addEventListener('keydown', (e) => { const d = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key]; if (d) { e.preventDefault(); const n = (now + d + bottles.length) % bottles.length; set(n, true); bottles[n].scrollIntoView({ inline: 'center', block: 'nearest' }); } });
-  if (scroller.scrollWidth > scroller.clientWidth + 4) scroller.scrollLeft = 96;
-}
-/* start the triangle strip part way along on a phone, so both sides run off the edge */
-$$('[data-tris]').forEach((t) => { if (t.scrollWidth > t.clientWidth + 4) t.scrollLeft = 120; });
-
-/* price list: ticks become a WhatsApp message */
-const basket = $('[data-basket]');
-if (basket) {
-  const picks = $$('[data-pick]'), list = $('[data-list]', basket), send = $('[data-send]', basket);
-  const draw = () => { const on = picks.filter((p) => p.checked).map((p) => p.value); list.replaceChildren(...on.map((n) => Object.assign(document.createElement('li'), { textContent: n }))); $('[data-empty]', basket).hidden = on.length > 0; const barBtn = $('[data-actionbar] a'); if (barBtn) { $('span', barBtn).textContent = on.length ? `Send my list (${on.length})` : 'Message us'; } send.href = waLink(on.length ? `Hi, I’d like to book: ${on.join(', ')}. Which days have you got?` : 'Hi, I’d like to book in at Pretty You. '); if (barBtn) barBtn.href = send.href; };
-  picks.forEach((p) => p.addEventListener('change', draw)); draw();
-}
-
-/* gallery: filter by style, open big */
-const gal = $('[data-gallery]');
-if (gal) {
-  const shots = $$('.shot', gal), filters = $$('[data-filter]'), lb = $('[data-lb]'), big = $('img', lb), name = $('strong', lb), ask = $('a', lb); let live = shots, at = 0;
-  const filter = (k) => { filters.forEach((f) => f.setAttribute('aria-pressed', String(f.dataset.filter === k))); live = shots.filter((s) => { const on = k === 'all' || s.dataset.tags.split(' ').includes(k); s.hidden = !on; s.classList.remove('enter'); if (on) { void s.offsetWidth; s.classList.add('enter'); } return on; }); };
-  filters.forEach((f) => f.addEventListener('click', () => filter(f.dataset.filter)));
-  const wanted = new URLSearchParams(location.search).get('style'); if (wanted && filters.some((f) => f.dataset.filter === wanted)) filter(wanted);
-  const open = (i) => { at = (i + live.length) % live.length; const s = live[at]; big.src = s.dataset.full; big.alt = $('img', s).alt; name.textContent = s.dataset.name; ask.href = askFor(s.dataset.name); if (!lb.open) { lb.showModal(); document.documentElement.style.overflow = 'hidden'; } };
-  shots.forEach((s) => s.addEventListener('click', () => open(live.indexOf(s))));
+/* photos open big: swipe, arrow keys or buttons */
+const lb = $('[data-lb]');
+if (lb) {
+  const shots = $$('[data-full]'), big = $('img', lb); let at = 0;
+  const open = (i) => { at = (i + shots.length) % shots.length; big.src = shots[at].dataset.full; big.alt = $('img', shots[at]).alt; if (!lb.open) { lb.showModal(); document.documentElement.style.overflow = 'hidden'; } };
+  shots.forEach((s, i) => s.addEventListener('click', () => open(i)));
   $('[data-prev]', lb).addEventListener('click', () => open(at - 1)); $('[data-next]', lb).addEventListener('click', () => open(at + 1)); $('[data-close]', lb).addEventListener('click', () => lb.close());
-  lb.addEventListener('close', () => { document.documentElement.style.overflow = ''; live[at]?.focus({ preventScroll: true }); });
+  lb.addEventListener('close', () => { document.documentElement.style.overflow = ''; shots[at].focus({ preventScroll: true }); });
+  lb.addEventListener('click', (e) => { if (e.target === lb) lb.close(); });
   lb.addEventListener('keydown', (e) => { if (e.key === 'ArrowRight') open(at + 1); if (e.key === 'ArrowLeft') open(at - 1); });
   let x0 = 0; big.addEventListener('touchstart', (e) => { x0 = e.touches[0].clientX; }, { passive: true }); big.addEventListener('touchend', (e) => { const d = e.changedTouches[0].clientX - x0; if (Math.abs(d) > 50) open(at + (d < 0 ? 1 : -1)); });
 }

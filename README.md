@@ -2,29 +2,29 @@
 
 First-draft website for Ana's nail and beauty salon at 10 David Place, St Helier, Jersey.
 
-**Pages:** Home, Nails, Massage and facials, Brows and waxing, Prices, Gallery, The salon, Book (plus thanks and 404).
+**Pages:** Home, Nails, Massage and facials, Brows and waxing, Prices, Gallery, Contact (plus thanks and 404).
 
 ## Brand
 
 | Name | Hex | Sampled from | Used for |
 |---|---|---|---|
-| ink | `#2b0d17` | burgundy nails, img-015 (`#4c1825`, taken darker) | text, dark bands, footer |
-| action | `#a01750` | berry leopard nails, img-031 and img-032 (`#9a0f45` to `#9d214d`) | Book, Message, links, the quote band |
-| brand | `#f7e6e0` | pink nail bar chairs, img-041, lightened | blush backgrounds |
-| chair | `#e9c5b9` | the same chairs, img-041 | voucher band, cards |
-| shelf | `#c99a5a` | gold polish shelves, img-041 | thin lines only |
+| brand | `#660636` | the magenta top behind the nails in img-050, the home photo | hero, footer, phone menu |
+| action | `#ff8a1e` | the orange nails in the same photo | Book, Message and Send only |
+| ink | `#1d0a15` | near black, tinted with the magenta | text |
+| soft | `#fbeeed` | the pink nail bar chairs in img-041, lightened | one band on Home, the form, photo placeholders |
+| white | `#ffffff` | the salon's walls and nail bar | everything else |
 
-**Fonts:** Belleza for headings (very close to the lettering on the salon's own posters) and Jost for text. Both self-hosted, open licence, in `assets/fonts/`.
+**Font:** Familjen Grotesk throughout, self-hosted, open licence, in `assets/fonts/`.
 
-**Logo:** PRETTY YOU redrawn as a vector from the salon's posters (img-049). Same letters and spacing. Ask Ana for the original file.
+**Look:** big, sharp photos of their own nails, one typeface, white space. No drawn decoration or gadgets.
 
-**The motif is the gold triangle shelf** from the salon wall. It is traced in gold over the real shelves in the home photo, and used for section edges, photo points, the polish wall, the triangle photo strip, quote marks, link arrows, the menu icon and opening, the page change, tick boxes, the closing drawings and the favicon.
+**Logo:** PRETTY YOU redrawn as a vector from the salon's posters (img-049). Same letters and spacing. The second line is set in the site font. Ask Ana for the original file. The favicon is the P from the logo.
 
 ## Editing
 
 - Words: `src/pages.mjs`
 - Prices: `src/prices.mjs` (every page that shows a price follows)
-- Nail sets, names and gallery filters: `src/sets.mjs`, photos in `images/sets/`
+- Gallery photos: `images/gallery/`, descriptions in `ALTS` at the top of `src/pages.mjs`
 - Phone, address, email, web address: top of `src/site.mjs`
 - Colours: `tailwind.config.js` and the `:root` line in `src/input.css`
 - Then run `npm install` once and `npm run build`
@@ -35,9 +35,9 @@ Everything else is the salon's own. These four are free Unsplash photos (sources
 
 | File | Where |
 |---|---|
-| `images/stock/oil-hands` | Home (massage tile), top of Massage and facials |
-| `images/stock/lashes-close` | Home (brows tile), top of Brows and waxing |
-| `images/stock/facial-mask` | Massage and facials, beside the facials list |
+| `images/stock/oil-hands` | Massage and facials, beside lymphatic drainage |
+| `images/stock/lashes-close` | Home (brows card), top of Brows and waxing |
+| `images/stock/facial-mask` | Home (massage card), top of Massage and facials |
 | `images/stock/feet-soaking` | Nails, pedicure section |
 
 ## Check with Ana
@@ -46,7 +46,7 @@ Everything else is the salon's own. These four are free Unsplash photos (sources
 - **Opening hours** were not in the pack, so the site says to message for them.
 - **The photo of the woman at the nail bar** is taken to be Ana, as it is the page's profile picture and sits with her own posts. The layout treats her as Ana, though no caption or alt text names her.
 - **Client messages** came with no names. Ask for a first name and initial for each. The three quotes are trimmed but not reworded.
-- **Descriptions of what a treatment involves** (soaking off gel, how a pedicure goes, patch tests, asking about pregnancy or surgery, waxing before tanning, more than one laser session, wooden tools in madeirotherapy) are normal practice for the trade, not from the pack. Get Ana to sign these off.
+- **Descriptions of what a treatment involves** (soaking off gel, how a pedicure goes, patch tests, asking about pregnancy or surgery, how a laser consultation goes, wooden tools in madeirotherapy) are normal practice for the trade, not from the pack. Get Ana to sign these off.
 - The team is described as nail technicians and therapists who can be asked for by name. Their posts mention booking a preferred technician.
 - WhatsApp is described as the quickest way to book. Their page leads with it.
 - Gift vouchers lasting six months comes from their posts about offers.
