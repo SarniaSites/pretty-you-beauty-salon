@@ -1,0 +1,23 @@
+{
+ "facial-mask": {
+  "source": "https://images.unsplash.com/photo-1570172619644-dfd03ed5d881",
+  "licence": "Unsplash",
+  "stock": true
+ },
+ "lashes-close": {
+  "source": "https://images.unsplash.com/photo-1589710751893-f9a6770ad71b",
+  "licence": "Unsplash",
+  "stock": true
+ },
+ "feet-soaking": {
+  "source": "https://images.unsplash.com/photo-1519415510236-718bdfcd89c8",
+  "licence": "Unsplash",
+  "stock": true
+ },
+ "oil-hands": {
+  "alt": "Massage oil poured into hands",
+  "source": "https://unsplash.com/photos/0MoF-Fe0w0A",
+  "licence": "Unsplash",
+  "stock": true
+ }
+}

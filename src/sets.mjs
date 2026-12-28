@@ -1,0 +1,36 @@
+// Thirty nail sets from the salon's own photos. Order = place on the polish wall (six bottles to a triangle: 3, 2, 1).
+// slug: images/sets/<slug>.webp   hex: the bottle colour, matched by eye to the nails   tags: gallery filters
+const s = (slug, name, hex, tags, alt) => ({ slug, name, hex, tags: tags.split(' '), alt });
+export const SETS = [
+  s('black-ribbon-pearl', 'Black ribbon on pearl', '#ece6e4', 'bows', 'Pearly white almond nails with thin black ribbon lines and bows'),
+  s('soft-white-tips', 'Soft white tips', '#f0d9cf', 'french', 'Square nails with soft white tips'),
+  s('pink-gold-gems', 'Pink with gold edges', '#efb9be', 'french', 'Pale pink almond nails edged in gold with small gems'),
+  s('rose-glitter-snowflake', 'Rose glitter tips', '#cf8f8c', 'french christmas', 'Pink nails with rose glitter tips and white snowflakes'),
+  s('pink-blue-bows', 'One hand pink, one hand blue', '#ee4f9b', 'french bows', 'Short square nails with blue tips on one hand and pink on the other, with painted bows'),
+  s('pink-black-halloween', 'Pink and black cobwebs', '#ee6fb0', 'halloween', 'Bright pink and black almond nails with a cobweb and drips'),
+  s('berry-leopard', 'Berry leopard', '#a5185a', 'animal french', 'Almond nails in berry leopard print, two with a fine gold line'),
+  s('portugal-colours', 'Portugal', '#d0142c', 'french', 'Red nails with green and red tips, a heart and the Portuguese shield'),
+  s('red-bow-snowflake', 'Red bow and snowflake', '#b01020', 'christmas bows', 'Red glitter nails with one painted bow and one snowflake'),
+  s('red-santa', 'Reindeer and candy cane', '#c41526', 'christmas', 'Pointed red, silver and white nails with a red-nosed reindeer'),
+  s('candy-stripes', 'Candy stripes', '#8f0d1c', 'christmas bows french', 'Red glitter nails with white stripes, a bow and a snowflake'),
+  s('burgundy-poinsettia', 'Burgundy poinsettia', '#4c1226', 'christmas bows', 'Dark burgundy almond nails with a painted poinsettia and bow'),
+  s('dark-red-cat-eye', 'Dark red cat-eye', '#3f0a12', 'chrome', 'Square nails in dark red cat-eye polish'),
+  s('reindeer-cable-knit', 'Cable knit and bows', '#5b4743', 'christmas bows', 'Long square nails with a cable knit texture, a cream bow and a reindeer'),
+  s('tortoiseshell-tips', 'Tortoiseshell tips', '#6b3b22', 'animal french', 'Almond nails with brown tortoiseshell tips'),
+  s('bronze-leopard', 'Bronze leopard', '#9b7650', 'animal', 'Square nails in bronze leopard print'),
+  s('autumn-leaves', 'Gold leaves', '#cf9433', 'animal bows french', 'Square nails with gold leaves, leopard spots, dark tips and small bows'),
+  s('stripes-and-spots', 'Stripes and spots', '#2f1d19', 'animal french', 'Almond nails with brown stripes, polka dots and zebra tips'),
+  s('papaya', 'Papaya', '#ff8a14', 'french', 'Orange almond nails painted as papaya slices, with raised flowers and navy tips'),
+  s('tiger', 'Tiger', '#c4421a', 'animal', 'Short copper nails with black tiger stripes'),
+  s('pumpkins', 'Pumpkins and bats', '#e8742a', 'halloween french', 'White tipped nails with painted pumpkins and bats'),
+  s('flowers-and-neon', 'Zebra tips and flowers', '#a9dc63', 'animal french', 'Almond nails with zebra, lilac and lime tips and raised pink flowers'),
+  s('holly-gold-beads', 'Holly and gold beads', '#1d6149', 'christmas', 'Sparkly nails painted with holly leaves and dotted with gold beads'),
+  s('black-silver-gift', 'Black and silver gift wrap', '#17151a', 'christmas bows', 'Black square nails with silver stripes and white bows'),
+  s('blue-leopard', 'Blue leopard', '#55b1d6', 'animal french', 'Almond nails with blue leopard tips and gold beads'),
+  s('blue-hearts-gold', 'Blue heart, gold stars', '#7fa9c4', 'french', 'Almond nails with white tips, gold stars and a glitter blue heart'),
+  s('lilac-reindeer', 'Lilac reindeer', '#a7abdf', 'christmas', 'Lilac nails with snowflakes, a smiling reindeer and a white knitted nail'),
+  s('navy-bow', 'Navy bow', '#22307c', 'christmas bows french', 'Square nails with navy glitter tips, stripes and a painted bow'),
+  s('blue-chrome-cats', 'Blue chrome and black cats', '#1a36b0', 'halloween chrome', 'Square nails in blue chrome with black cats and a cobweb'),
+  s('blue-cat-eye', 'Midnight cat-eye', '#0f4f96', 'chrome', 'Almond nails in deep blue cat-eye polish'),
+];
+export const TAGS = [['all', 'All thirty'], ['animal', 'Animal print'], ['bows', 'Bows'], ['french', 'Tips'], ['chrome', 'Cat-eye and chrome'], ['christmas', 'Christmas'], ['halloween', 'Halloween']];
